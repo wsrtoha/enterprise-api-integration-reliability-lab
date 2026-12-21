@@ -1,0 +1,15 @@
+flowchart LR
+    cli["cli: arguments must be exactly sync"] -->|other arguments| usage["USAGE, exit 2, input not read"]
+    cli --> read["boundedio: read at most 4097 bytes"]
+    read --> decode["strictjson: one strict JSON document"]
+    decode --> schema["schema: closed profile, fault and events"]
+    schema --> client["sync: client, pages, events, snapshot, replica"]
+    client -->|one request per pair| wire["transport: fresh Unix socket pair, HTTP/1.1 bytes"]
+    wire --> fixture["service: fixture items API, event ledger, one fault"]
+    fixture --> idp["identity: synthetic profile records, scope check"]
+    client --> render["render: one sorted JSON line, exit 0 or 1"]
+    read -->|over 4096 bytes| invalid["INVALID, exit 2, no socket opened"]
+    decode -->|not strict JSON| invalid
+    schema -->|outside the schema| invalid
+    wire -.->|unplanned transport failure| ioerr["IO_ERROR on stdout, exit 3"]
+    cli -.->|Ctrl-C| stop["exit 130, no output"]

@@ -1,0 +1,58 @@
+[
+  {
+    "id": "T01",
+    "label": "Normal sync, no events",
+    "input": "demo/inputs/T01.json",
+    "expect_exit": 0,
+    "expect_stdout": "{\"differences\":[],\"duplicates\":0,\"replica\":{\"A\":1,\"B\":2,\"C\":1},\"requests\":3,\"status\":\"SYNCED\",\"wait\":0}\n"
+  },
+  {
+    "id": "T02",
+    "label": "Rate limit with a retry hint",
+    "input": "demo/inputs/T02.json",
+    "expect_exit": 0,
+    "expect_stdout": "{\"differences\":[],\"duplicates\":0,\"replica\":{\"A\":4,\"B\":2,\"C\":1},\"requests\":5,\"status\":\"SYNCED\",\"wait\":2}\n"
+  },
+  {
+    "id": "T03",
+    "label": "Lost acknowledgment after a stored event",
+    "input": "demo/inputs/T03.json",
+    "expect_exit": 0,
+    "expect_stdout": "{\"differences\":[],\"duplicates\":1,\"replica\":{\"A\":4,\"B\":2,\"C\":1},\"requests\":5,\"status\":\"SYNCED\",\"wait\":1}\n"
+  },
+  {
+    "id": "T04",
+    "label": "Read-only profile tries to write",
+    "input": "demo/inputs/T04.json",
+    "expect_exit": 1,
+    "expect_stdout": "{\"differences\":[],\"duplicates\":0,\"replica\":null,\"requests\":3,\"status\":\"FORBIDDEN\",\"wait\":0}\n"
+  },
+  {
+    "id": "T05",
+    "label": "Same event ID, different payload",
+    "input": "demo/inputs/T05.json",
+    "expect_exit": 1,
+    "expect_stdout": "{\"differences\":[],\"duplicates\":0,\"replica\":null,\"requests\":4,\"status\":\"CONFLICT\",\"wait\":0}\n"
+  },
+  {
+    "id": "T06",
+    "label": "Source changes after delivery",
+    "input": "demo/inputs/T06.json",
+    "expect_exit": 1,
+    "expect_stdout": "{\"differences\":[\"B\"],\"duplicates\":0,\"replica\":{\"A\":1,\"B\":7,\"C\":1},\"requests\":4,\"status\":\"DRIFT\",\"wait\":0}\n"
+  },
+  {
+    "id": "T07",
+    "label": "Page two repeats its cursor",
+    "input": "demo/inputs/T07.json",
+    "expect_exit": 1,
+    "expect_stdout": "{\"differences\":[],\"duplicates\":0,\"replica\":null,\"requests\":2,\"status\":\"CURSOR_ERROR\",\"wait\":0}\n"
+  },
+  {
+    "id": "T08",
+    "label": "Outage outlasts the single retry",
+    "input": "demo/inputs/T08.json",
+    "expect_exit": 1,
+    "expect_stdout": "{\"differences\":[],\"duplicates\":0,\"replica\":null,\"requests\":2,\"status\":\"RETRY_EXHAUSTED\",\"wait\":1}\n"
+  }
+]
